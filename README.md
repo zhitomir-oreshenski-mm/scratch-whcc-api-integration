@@ -29,9 +29,9 @@ Each full run places **one stage test order** (not billed) and uses **2 of the 1
 
 The run creates its own event subscription (deleted again on exit, Ctrl-C included), checks the delivery path with one test event, then orders. After reading the submission once at +60 s, it must be `placed` with `orders[0].status` `order_placed`.
 
-Stage does not send orders on to fulfillment, so **WHCC sends no real order events on stage**. To confirm through the webhook anyway, the run asks WHCC for a test `order.accepted` carrying the real order's `confirmationId` and requires it to arrive with a valid `WHCC-Signature`.
+Stage does not reliably send real order events: some runs get a real `order.accepted` within about a minute, others get none. If none has arrived by the time the submission is read, the run asks WHCC for a test `order.accepted` carrying the real order's `confirmationId`, and requires it to arrive with a valid `WHCC-Signature`.
 
-- `PASS (test)`: the confirmation was that signed test event. This is the expected result on stage.
-- `PASS (real)`: a real signed `order.accepted` for the order had already arrived.
+- `PASS (real)`: a real signed `order.accepted` for the order arrived before the submission read.
+- `PASS (test)`: no real event had arrived by then, so the confirmation was the signed test event.
 
 An `order.rejected` for the order fails the run.
