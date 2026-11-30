@@ -61,6 +61,7 @@ export function createClient(key: string, notesPath: string) {
         ...(body ? { 'Content-Type': 'application/json' } : {}), ...headers,
       },
       body: body ? JSON.stringify(body) : undefined,
+      signal: AbortSignal.timeout(30_000),
     });
     const text = await res.text();
     let json: any;

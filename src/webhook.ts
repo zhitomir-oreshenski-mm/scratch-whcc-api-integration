@@ -52,6 +52,7 @@ export async function startWebhook(secret: string, note: (line: string) => void)
 export async function startTunnel(port: number, timeoutMs: number) {
   const proc = spawn('cloudflared', ['tunnel', '--no-autoupdate', '--url', `http://127.0.0.1:${port}`], { stdio: ['ignore', 'ignore', 'pipe'] });
   const stop = () => { proc.kill(); };
+  process.once('exit', stop);
   const deadline = Date.now() + timeoutMs;
   try {
     const url: string = await new Promise((resolve, reject) => {
