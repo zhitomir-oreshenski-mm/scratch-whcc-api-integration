@@ -1,0 +1,10 @@
+{
+  "name": "whcc-stage-e2e",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "e2e": "node src/e2e.ts",
+    "test": "node --test src/*.test.ts"
+  }
+}

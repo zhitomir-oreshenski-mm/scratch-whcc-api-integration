@@ -161,3 +161,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# e2e run notes
+e2e-notes/
