@@ -1,3 +1,9 @@
+# Scratch
+.scratch*
+
+# Wayfinder
+.wayfinder*
+
 # Logs
 logs
 *.log
